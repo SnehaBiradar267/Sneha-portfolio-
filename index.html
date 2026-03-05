@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sneha A Biradar | CSE Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--bg2:#0f1629;--card:#131c35;--border:#1e2d50;--accent:#4f8ef7;--a2:#7c5af6;--teal:#22d3ee;--text:#e2e8f0;--muted:#94a3b8;--glow:0 0 24px rgba(79,142,247,.35);--r:12px;--t:.3s ease}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--teal)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--a2);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(10,14,26,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:1.25rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;transition:color var(--t)}
+.nav-links a:hover{color:var(--accent)}
+.hbg{display:none;cursor:pointer;font-size:1.4rem;color:var(--text)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 20% 50%,rgba(79,142,247,.12),transparent 70%),radial-gradient(ellipse 50% 50% at 80% 50%,rgba(124,90,246,.10),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(79,142,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-inner{max-width:960px;width:100%;display:flex;align-items:center;gap:4rem;position:relative;z-index:1}
+.hero-photo{flex-shrink:0;width:220px;height:220px;border-radius:50%;border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--accent),var(--a2)) border-box;overflow:hidden;box-shadow:var(--glow)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.photo-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--card),var(--bg2));color:var(--muted);font-size:.78rem;gap:.4rem}
+.photo-ph i{font-size:3rem;color:var(--a2)}
+.hero-text{flex:1}
+.htag{display:inline-block;background:rgba(79,142,247,.12);border:1px solid rgba(79,142,247,.3);color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.08em;padding:.3rem .9rem;border-radius:100px;margin-bottom:1rem;text-transform:uppercase}
+.hname{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.15;background:linear-gradient(135deg,#fff 30%,var(--accent) 70%,var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.htitle{font-size:1.15rem;color:var(--muted);margin-bottom:1.2rem}
+.hdesc{font-size:.95rem;color:var(--muted);max-width:520px;line-height:1.8;margin-bottom:2rem}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.6rem;border-radius:8px;font-size:.9rem;font-weight:600;transition:all var(--t);cursor:pointer;border:none}
+.btn-p{background:linear-gradient(135deg,var(--accent),var(--a2));color:#fff}
+.btn-p:hover{transform:translateY(-2px);box-shadow:var(--glow);color:#fff}
+.btn-o{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.socials{display:flex;gap:1rem;margin-top:2rem}
+.sicon{width:42px;height:42px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1rem;transition:all var(--t)}
+.sicon:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 4px 16px rgba(79,142,247,.25)}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.sec-hdr{text-align:center;margin-bottom:3.5rem}
+.stag{display:inline-block;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.25);color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.1em;padding:.25rem .8rem;border-radius:100px;text-transform:uppercase;margin-bottom:.8rem}
+.stitle{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;color:var(--text)}
+.sline{width:50px;height:3px;background:linear-gradient(90deg,var(--accent),var(--a2));margin:1rem auto 0;border-radius:2px}
+.container{max-width:1100px;margin:0 auto}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.acard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:2rem}
+.aitem{display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.aitem:last-child{border-bottom:none;padding-bottom:0}
+.aico{width:40px;height:40px;border-radius:8px;background:rgba(79,142,247,.12);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:.95rem;flex-shrink:0}
+.albl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.aval{font-size:.95rem;color:var(--text);font-weight:500}
+.atxt p{color:var(--muted);font-size:.97rem;line-height:1.9;margin-bottom:1rem}
+.atxt p:last-child{margin-bottom:0}
+
+/* SKILLS */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.scat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;transition:border-color var(--t),transform var(--t)}
+.scat:hover{border-color:var(--accent);transform:translateY(-4px)}
+.scath{display:flex;align-items:center;gap:.75rem;margin-bottom:1.4rem}
+.scati{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,rgba(79,142,247,.2),rgba(124,90,246,.2));display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--accent)}
+.scatn{font-size:1rem;font-weight:700;color:var(--text)}
+.stags{display:flex;flex-wrap:wrap;gap:.6rem}
+.stag2{background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.2);color:var(--accent);font-size:.82rem;font-weight:500;padding:.35rem .85rem;border-radius:100px;transition:all var(--t)}
+.stag2:hover{background:rgba(79,142,247,.18);border-color:var(--accent)}
+.itag{background:rgba(124,90,246,.08);border:1px solid rgba(124,90,246,.25);color:var(--a2)}
+.itag:hover{background:rgba(124,90,246,.18);border-color:var(--a2)}
+
+/* LEADERSHIP */
+#leadership{background:var(--bg2)}
+.tl{position:relative;max-width:800px;margin:0 auto}
+.tl::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--a2))}
+.tli{display:flex;gap:2rem;margin-bottom:2rem;position:relative}
+.tldot{flex-shrink:0;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--a2));display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;box-shadow:0 0 16px rgba(79,142,247,.4);position:relative;z-index:1}
+.tlc{flex:1;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:border-color var(--t)}
+.tlc:hover{border-color:var(--accent)}
+.tlt{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.tlo{font-size:.83rem;color:var(--accent);font-weight:600;margin-bottom:.8rem}
+.tld{font-size:.9rem;color:var(--muted);line-height:1.8}
+.rchips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;justify-content:center}
+.rchip{background:linear-gradient(135deg,rgba(79,142,247,.12),rgba(124,90,246,.12));border:1px solid rgba(79,142,247,.25);color:var(--text);font-size:.85rem;font-weight:600;padding:.45rem 1.2rem;border-radius:100px;display:flex;align-items:center;gap:.4rem}
+
+/* CERTS */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color var(--t),transform var(--t)}
+.ccard:hover{border-color:var(--accent);transform:translateY(-5px)}
+.cimg{width:100%;height:180px;background:linear-gradient(135deg,var(--bg2),var(--border));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cimg img{width:100%;height:100%;object-fit:cover}
+.cph{display:flex;flex-direction:column;align-items:center;gap:.6rem;color:var(--muted);font-size:.78rem;text-align:center;padding:1rem}
+.cph i{font-size:2.5rem;color:var(--a2)}
+.cbody{padding:1.3rem}
+.cname{font-size:.97rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+.ciss{font-size:.82rem;color:var(--accent);font-weight:600;margin-bottom:.3rem}
+.cdate{font-size:.78rem;color:var(--muted)}
+
+/* CONTACT */
+#contact{background:var(--bg2)}
+.ctgrid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:900px;margin:0 auto}
+.ctgrid h3{font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;color:var(--text)}
+.ctitem{display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:10px;border:1px solid var(--border);margin-bottom:1rem;transition:border-color var(--t),background var(--t)}
+.ctitem:hover{border-color:var(--accent);background:rgba(79,142,247,.05)}
+.cticon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,rgba(79,142,247,.15),rgba(124,90,246,.15));display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1rem;flex-shrink:0}
+.ctlbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ctval{font-size:.9rem;color:var(--text);font-weight:500}
+.ctval a{color:var(--text)}.ctval a:hover{color:var(--accent)}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-size:.83rem;color:var(--muted);margin-bottom:.45rem}
+.fg input,.fg textarea{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;color:var(--text);font-size:.9rem;font-family:inherit;transition:border-color var(--t);outline:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg textarea{resize:vertical;min-height:110px}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);text-align:center;padding:2rem;color:var(--muted);font-size:.85rem}
+footer span{color:var(--accent)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;animation:fadeUp .7s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{flex-direction:column;text-align:center;gap:2.5rem}
+  .hbtns,.socials{justify-content:center}
+  .agrid,.ctgrid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav{padding:0 1.2rem}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:1.5rem 2rem;gap:1.2rem}
+  .nav-links.open{display:flex}
+  .hbg{display:block}
+  section{padding:4rem 1.2rem}
+  .hero{padding:5rem 1.2rem 3rem}
+  .hero-photo{width:170px;height:170px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">Sneha.dev</span>
+  <ul class="nav-links" id="nl">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="hbg" id="hbg"><i class="fas fa-bars"></i></span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-photo fu d1">
+      <!-- TO ADD PHOTO: replace div.photo-ph below with <img src="your-photo.jpg" alt="Sneha"> -->
+      <div class="photo-ph">
+        <i class="fas fa-user-circle"></i>
+        <span>Your Photo Here</span>
+        <small>See comments in HTML</small>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="htag fu d1">👋 Welcome to my portfolio</div>
+      <h1 class="hname fu d2">Sneha A Biradar</h1>
+      <p class="htitle fu d3">Computer Science Engineering Student</p>
+      <p class="hdesc fu d4">Passionate about coding and cybersecurity. Skilled in C, Python &amp; Java. Combining strong technical foundations with hands-on leadership experience at IEEE Student Branch, Basaveshwar Engineering College.</p>
+      <div class="hbtns fu d4">
+        <a href="#contact" class="btn btn-p"><i class="fas fa-envelope"></i> Get In Touch</a>
+        <a href="#about" class="btn btn-o"><i class="fas fa-user"></i> About Me</a>
+      </div>
+      <div class="socials fu d5">
+        <a href="https://www.linkedin.com/in/sneha-biradar-298870333" target="_blank" class="sicon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/SnehaBiradar267" target="_blank" class="sicon" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="mailto:snehaab.110506@gmail.com" class="sicon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="tel:8296458052" class="sicon" title="Phone"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-hdr reveal"><div class="stag">Who I Am</div><h2 class="stitle">About Me</h2><div class="sline"></div></div>
+    <div class="agrid">
+      <div class="acard reveal">
+        <div class="aitem"><div class="aico"><i class="fas fa-graduation-cap"></i></div><div><div class="albl">Education</div><div class="aval">Basaveshwar Engineering College, Bagalkot</div></div></div>
+        <div class="aitem"><div class="aico"><i class="fas fa-book-open"></i></div><div><div class="albl">Degree &amp; Year</div><div class="aval">B.E. Computer Science Engineering · 2nd Year</div></div></div>
+        <div class="aitem"><div class="aico"><i class="fas fa-map-marker-alt"></i></div><div><div class="albl">Location</div><div class="aval">Bagalkot, Karnataka, India</div></div></div>
+        <div class="aitem"><div class="aico"><i class="fas fa-shield-alt"></i></div><div><div class="albl">Focus Area</div><div class="aval">Cybersecurity &amp; Software Development</div></div></div>
+        <div class="aitem"><div class="aico"><i class="fab fa-github"></i></div><div><div class="albl">GitHub</div><div class="aval"><a href="https://github.com/SnehaBiradar267" target="_blank">SnehaBiradar267</a></div></div></div>
+      </div>
+      <div class="atxt reveal">
+        <p>I am a Computer Science Engineering student passionate about coding and cybersecurity. I am skilled in programming languages such as C, Python, and Java, and I enjoy solving complex problems while continuously expanding my technical knowledge.</p>
+        <p>Along with my technical interests, I actively participate in student activities and leadership roles. As the RLS Secretary for the IEEE Student Branch, I have developed strong skills in event management, volunteer coordination, and team organisation.</p>
+        <p>I believe that the intersection of technology and leadership is where impactful solutions are born. I'm eager to contribute to meaningful projects and grow as both a developer and a collaborator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-hdr reveal"><div class="stag">What I Know</div><h2 class="stitle">Technical Skills</h2><div class="sline"></div></div>
+    <div class="sgrid">
+      <div class="scat reveal">
+        <div class="scath"><div class="scati"><i class="fas fa-code"></i></div><span class="scatn">Programming Languages</span></div>
+        <div class="stags"><span class="stag2">C</span><span class="stag2">Python</span><span class="stag2">Java</span></div>
+      </div>
+      <div class="scat reveal">
+        <div class="scath"><div class="scati"><i class="fas fa-globe"></i></div><span class="scatn">Web Technologies</span></div>
+        <div class="stags"><span class="stag2">HTML</span><span class="stag2">CSS</span></div>
+      </div>
+      <div class="scat reveal">
+        <div class="scath"><div class="scati"><i class="fas fa-tools"></i></div><span class="scatn">Tools &amp; Platforms</span></div>
+        <div class="stags"><span class="stag2">GitHub</span><span class="stag2">VS Code</span></div>
+      </div>
+      <div class="scat reveal">
+        <div class="scath"><div class="scati"><i class="fas fa-lightbulb"></i></div><span class="scatn">Areas of Interest</span></div>
+        <div class="stags"><span class="stag2 itag">Cybersecurity</span><span class="stag2 itag">Coding</span><span class="stag2 itag">Software Development</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="container">
+    <div class="sec-hdr reveal"><div class="stag">My Journey</div><h2 class="stitle">Leadership &amp; Activities</h2><div class="sline"></div></div>
+    <div class="tl">
+      <div class="tli reveal">
+        <div class="tldot"><i class="fas fa-star"></i></div>
+        <div class="tlc">
+          <div class="tlt">RLS Secretary</div>
+          <div class="tlo">IEEE Student Branch · Basaveshwar Engineering College</div>
+          <div class="tld">Responsible for organising activities, coordinating volunteers, and managing event operations for the IEEE Student Branch. Led planning efforts and ensured smooth execution of branch initiatives.</div>
+        </div>
+      </div>
+      <div class="tli reveal">
+        <div class="tldot"><i class="fas fa-hands-helping"></i></div>
+        <div class="tlc">
+          <div class="tlt">Volunteer – F.A.I.L Event 2025</div>
+          <div class="tlo">IEEE Student Branch · Basaveshwar Engineering College</div>
+          <div class="tld">Worked as a volunteer supporting event management and coordination for the F.A.I.L (First Attempt In Learning) 2025 event, contributing to logistics, participant support, and on-ground operations.</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem">
+      <p style="text-align:center;font-size:1rem;color:var(--muted);font-weight:600;margin-bottom:1rem;">Roles I've Taken On</p>
+      <div class="rchips reveal">
+        <span class="rchip"><i class="fas fa-calendar-alt"></i> Event Planner</span>
+        <span class="rchip"><i class="fas fa-hands-helping"></i> Volunteer</span>
+        <span class="rchip"><i class="fas fa-users"></i> Team Lead</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="container">
+    <div class="sec-hdr reveal"><div class="stag">Achievements</div><h2 class="stitle">Certificates</h2><div class="sline"></div></div>
+    <!-- TO ADD CERT IMAGES: replace each div.cph with <img src="certX.jpg" alt="Cert name"> -->
+    <div class="cgrid">
+      <div class="ccard reveal">
+        <div class="cimg"><div class="cph"><i class="fas fa-certificate"></i><span>cert-be10x.jpg</span></div></div>
+        <div class="cbody"><div class="cname">AI Tools &amp; ChatGPT Workshop</div><div class="ciss">be10x</div><div class="cdate"><i class="far fa-calendar-alt"></i> June 2025</div></div>
+      </div>
+      <div class="ccard reveal">
+        <div class="cimg"><div class="cph"><i class="fas fa-certificate"></i><span>cert-fail2024.jpg</span></div></div>
+        <div class="cbody"><div class="cname">F.A.I.L 2024 Participation</div><div class="ciss">IEEE Student Branch · BEC</div><div class="cdate"><i class="far fa-calendar-alt"></i> 2024</div></div>
+      </div>
+      <div class="ccard reveal">
+        <div class="cimg"><div class="cph"><i class="fas fa-certificate"></i><span>cert-aess.jpg</span></div></div>
+        <div class="cbody"><div class="cname">IEEE AESS Technology Conclave</div><div class="ciss">KLE Technological University</div><div class="cdate"><i class="far fa-calendar-alt"></i> 2024</div></div>
+      </div>
+      <div class="ccard reveal">
+        <div class="cimg"><div class="cph"><i class="fas fa-certificate"></i><span>cert-python.jpg</span></div></div>
+        <div class="cbody"><div class="cname">Python 3.4.3 Training</div><div class="ciss">IIT Bombay Spoken Tutorial Program</div><div class="cdate"><i class="far fa-calendar-alt"></i> IIT Bombay</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-hdr reveal"><div class="stag">Reach Out</div><h2 class="stitle">Contact Me</h2><div class="sline"></div></div>
+    <div class="ctgrid">
+      <div class="reveal">
+        <h3>Let's Connect</h3>
+        <div class="ctitem"><div class="cticon"><i class="fas fa-envelope"></i></div><div><div class="ctlbl">Email</div><div class="ctval"><a href="mailto:snehaab.110506@gmail.com">snehaab.110506@gmail.com</a></div></div></div>
+        <div class="ctitem"><div class="cticon"><i class="fas fa-phone"></i></div><div><div class="ctlbl">Phone</div><div class="ctval"><a href="tel:8296458052">+91 82964 58052</a></div></div></div>
+        <div class="ctitem"><div class="cticon"><i class="fab fa-linkedin-in"></i></div><div><div class="ctlbl">LinkedIn</div><div class="ctval"><a href="https://www.linkedin.com/in/sneha-biradar-298870333" target="_blank">sneha-biradar-298870333</a></div></div></div>
+        <div class="ctitem"><div class="cticon"><i class="fab fa-github"></i></div><div><div class="ctlbl">GitHub</div><div class="ctval"><a href="https://github.com/SnehaBiradar267" target="_blank">SnehaBiradar267</a></div></div></div>
+        <div class="ctitem"><div class="cticon"><i class="fas fa-map-marker-alt"></i></div><div><div class="ctlbl">Location</div><div class="ctval">Bagalkot, Karnataka, India</div></div></div>
+      </div>
+      <div class="reveal">
+        <h3>Send a Message</h3>
+        <div class="fg"><label>Your Name</label><input type="text" id="fn" placeholder="John Doe"/></div>
+        <div class="fg"><label>Your Email</label><input type="email" id="fe" placeholder="john@example.com"/></div>
+        <div class="fg"><label>Message</label><textarea id="fm" placeholder="Hi Sneha, I'd like to connect..."></textarea></div>
+        <button class="btn btn-p" onclick="sendMsg()" style="width:100%;justify-content:center"><i class="fas fa-paper-plane"></i> Send Message</button>
+        <p id="fb" style="margin-top:.8rem;font-size:.85rem;display:none"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built with ♥ by <span>Sneha A Biradar</span> &nbsp;·&nbsp; Bagalkot, Karnataka, India</p>
+  <p style="margin-top:.4rem">© <span id="yr"></span> All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const hbg=document.getElementById('hbg'),nl=document.getElementById('nl');
+hbg.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+80;
+  secs.forEach(s=>{
+    const lk=document.querySelector(`.nav-links a[href="#${s.id}"]`);
+    if(!lk)return;
+    if(y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight){document.querySelectorAll('.nav-links a').forEach(a=>a.style.color='');lk.style.color='var(--accent)';}
+  });
+});
+function sendMsg(){
+  const n=document.getElementById('fn').value.trim(),e=document.getElementById('fe').value.trim(),m=document.getElementById('fm').value.trim(),fb=document.getElementById('fb');
+  if(!n||!e||!m){fb.textContent='⚠ Please fill in all fields.';fb.style.color='#f87171';fb.style.display='block';return;}
+  fb.textContent='✓ Thanks '+n+'! Connect to Formspree or EmailJS for real email delivery.';
+  fb.style.color='var(--teal)';fb.style.display='block';
+  document.getElementById('fn').value='';document.getElementById('fe').value='';document.getElementById('fm').value='';
+}
+</script>
+</body>
+</html>
